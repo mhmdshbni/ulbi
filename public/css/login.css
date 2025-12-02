@@ -1,0 +1,429 @@
+/* CSS untuk Halaman Login dengan Background Gambar */
+body.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Image dengan Overlay */
+body.login-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYS-zG-0UGMvIo2U7nK0cilU-aspdOfodB7oT43Is9y_vSSRj9O69Vkf6rSEeMzEhXcE0PyPVLEKPzmOCFCFvJLJTu6P4hny3_KmfvtYiH759Fv3HmuEZu65UwAy4XIbGKmSz2ZEUeo9TBzIGJ4oi-esYqvyOz5Dzzv8UXxeHAh0GxIyzsvc7t7cuQcQ/s16000/Gedung%20Rektorat.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: -2;
+    animation: zoomEffect 20s ease-in-out infinite;
+}
+
+/* Overlay untuk meningkatkan readability */
+body.login-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 0.85) 0%,
+        rgba(118, 75, 162, 0.85) 100%
+    );
+    z-index: -1;
+}
+
+@keyframes zoomEffect {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Particle efek untuk background yang lebih hidup */
+.login-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.login-particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: floatParticle 15s infinite linear;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 35px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.login-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 35px 60px -12px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Logo/Symbol */
+.login-symbol {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.login-title {
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.login-subtitle {
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.input-group input {
+    width: 100%;
+    margin-top: 0;
+    padding: 16px 18px;
+    padding-right: 45px; /* Pastikan ada space untuk icon */
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    box-sizing: border-box;
+    line-height: 1.5; /* Tambahkan ini */
+}
+
+.input-group input:focus {
+    border-color: #667eea;
+    background: white;
+    box-shadow: 
+        0 0 0 4px rgba(102, 126, 234, 0.1),
+        0 8px 20px rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: #9ca3af;
+    transition: opacity 0.3s ease;
+}
+
+.input-group input:focus::placeholder {
+    opacity: 0.7;
+}
+
+/* Password Toggle Icon - POSISI FIX */
+/* Password Toggle Icon - ALTERNATIVE FIX */
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 0;
+    bottom: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #9ca3af;
+    transition: color 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    margin: auto 0;
+    z-index: 2;
+}
+
+.password-toggle.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.password-toggle:hover {
+    color: #667eea;
+    background: none;
+}
+
+.password-toggle i {
+    font-size: 16px;
+}
+
+/* Icon mata menggunakan Font Awesome */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
+.btn-login {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-login::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-login:hover::before {
+    left: 100%;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 15px 30px rgba(102, 126, 234, 0.4),
+        0 0 0 1px rgba(102, 126, 234, 0.1);
+}
+
+.btn-login:active {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Alert Styles */
+.alert-danger {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #b91c1c;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    text-align: left;
+    border-left: 4px solid #ef4444;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+    animation: shake 0.5s ease-in-out;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #166534;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    text-align: left;
+    border-left: 4px solid #22c55e;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Style untuk container link */
+.text-center.text-gray-600.text-sm.mt-4 {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #e5e7eb;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* Style untuk link - SIMPLE SEPERTI DI GAMBAR */
+.text-center a {
+    color: #3b82f6 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    border-radius: 4px;
+}
+
+/* Garis biru di bawah saat hover */
+.text-center a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+}
+
+.text-center a:hover {
+    color: #667eea !important;
+}
+
+.text-center a:hover::after {
+    width: 100%;
+}
+
+/* Hapus semua efek yang tidak perlu */
+.text-center a.hover\:underline:hover {
+    text-decoration: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .login-container {
+        margin: 20px;
+        padding: 30px 25px;
+        max-width: none;
+    }
+    
+    .login-title {
+        font-size: 28px;
+    }
+    
+    .login-symbol {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+    }
+    
+    body.login-body::before {
+        background-attachment: scroll;
+    }
+    
+    .password-toggle {
+        right: 16px;
+    }
+}
+
+/* Loading state */
+.btn-login.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn-login.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Floating animation untuk container */
+@keyframes floatContainer {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    50% { 
+        transform: translateY(-8px) rotate(0.5deg); 
+    }
+}
+
+.login-container {
+    animation: floatContainer 8s ease-in-out infinite;
+}

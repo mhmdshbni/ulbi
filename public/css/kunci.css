@@ -1,0 +1,382 @@
+/* ================= VARIABLES ================= */
+:root {
+    --primary-color: #FF6B00;
+    --primary-dark: #E55A00;
+    --primary-light: #FF8C33;
+    --primary-lighter: #FFF3E0;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    
+    --bg-light: #f8f9fa;
+    --bg-white: #ffffff;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --text-lighter: #999999;
+    
+    --border-color: #e0e0e0;
+}
+
+/* ================= BASE LAYOUT ================= */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ================= HEADER ================= */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+/* ================= ADD BUTTON ================= */
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add:hover {
+    background: var(--primary-dark);
+    color: white;
+    text-decoration: none;
+}
+
+/* ================= TABLE WRAPPER ================= */
+.table-container {
+    background: var(--bg-white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* ================= TABLE ================= */
+.kunci-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.kunci-table thead {
+    background: var(--primary-color);
+}
+
+.kunci-table th {
+    color: white;
+    font-weight: 600;
+    padding: 16px 12px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.kunci-table th:first-child {
+    text-align: center;
+}
+
+.kunci-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.kunci-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.kunci-table td {
+    padding: 16px 12px;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ================= ROOM INFO ================= */
+.room-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.room-info i {
+    color: var(--primary-color);
+}
+
+.text-muted {
+    color: var(--text-lighter);
+}
+
+.text-muted i {
+    color: var(--text-lighter);
+}
+
+/* ================= KEY BADGE ================= */
+.key-badge {
+    background: var(--primary-lighter);
+    color: var(--primary-dark);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ================= STATUS BADGES ================= */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-available {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-borrowed {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.status-lost {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status-badge i {
+    font-size: 0.7rem;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-view {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.btn-view:hover {
+    background: #bbdefb;
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.btn-edit:hover {
+    background: #ffe0b2;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+.btn-delete:hover {
+    background: #ffcdd2;
+    transform: translateY(-1px);
+}
+
+/* ================= NO DATA STATE ================= */
+.no-data {
+    padding: 60px 20px;
+    color: var(--text-lighter);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.no-data i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+    display: block;
+    color: var(--primary-color);
+}
+
+.no-data p {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ================= ALERT NOTIFICATIONS ================= */
+.alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+.alert-success {
+    background-color: #f8fff8;
+    color: #2d5016;
+    border-color: #52c41a;
+    border-left-color: #52c41a;
+}
+
+.alert-error {
+    background-color: #fff2f0;
+    color: #a8071a;
+    border-color: #ff4d4f;
+    border-left-color: #ff4d4f;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .header-section h2 {
+        font-size: 1.8rem;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .kunci-table {
+        min-width: 800px;
+    }
+    
+    .action-buttons {
+        gap: 6px;
+    }
+    
+    .btn-action {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .btn-add {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .no-data {
+        padding: 40px 20px;
+    }
+    
+    .no-data i {
+        font-size: 2.5rem;
+    }
+}
+
+/* ================= SWEETALERT CUSTOMIZATION ================= */
+.sweet-alert-popup {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.swal2-confirm {
+    background: var(--primary-color) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 10px 24px !important;
+}
+
+.swal2-cancel {
+    background: var(--text-lighter) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 10px 24px !important;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kunci-table tbody tr {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ================= PRINT STYLES ================= */
+@media print {
+    .btn-add,
+    .action-buttons {
+        display: none !important;
+    }
+    
+    .table-container {
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+    
+    .kunci-table thead {
+        background: #f5f5f5 !important;
+    }
+    
+    .kunci-table th {
+        color: #000 !important;
+    }
+}
